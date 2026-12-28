@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EstatePro | Find Your Dream Home</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+    <nav class="navbar">
+        <h2 class="logo">Estate<span>Pro.</span></h2>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#properties">Properties</a></li>
+            <li><a href="#builders">Builders</a></li>
+            <li><a href="#booking">Contact</a></li>
+        </ul>
+
+        <a href="#booking" class="nav-btn">Book a Visit</a>
+    </nav>
+</header>
+
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <p class="tagline">YOUR NEXT CHAPTER STARTS HERE</p>
+
+        <h1>Find a Place<br>You'll Call <span>Home.</span></h1>
+
+        <p class="hero-text">
+            Discover premium properties, explore trusted builders
+            and find a home that matches your lifestyle.
+        </p>
+
+        <a href="#properties" class="primary-btn">Explore Properties →</a>
+    </div>
+
+    <div class="search-box">
+        <div>
+            <label>Location</label>
+            <input type="text" id="location" placeholder="Enter city">
+        </div>
+
+        <div>
+            <label>Property Type</label>
+            <select id="propertyType">
+                <option value="all">All Properties</option>
+                <option value="Apartment">Apartment</option>
+                <option value="Villa">Villa</option>
+                <option value="House">House</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Budget</label>
+            <select id="budget">
+                <option value="all">Any Budget</option>
+                <option value="5000000">Under ₹50 Lakh</option>
+                <option value="10000000">Under ₹1 Crore</option>
+                <option value="20000000">Under ₹2 Crore</option>
+            </select>
+        </div>
+
+        <button onclick="searchProperties()">Search</button>
+    </div>
+
+</section>
+
+
+<!-- PROPERTY CATEGORIES -->
+<section class="categories">
+    <p class="section-tag">EXPLORE YOUR OPTIONS</p>
+    <h2>Find Your Perfect Space</h2>
+
+    <div class="category-grid">
+        <div class="category">🏢 <h3>Apartments</h3></div>
+        <div class="category">🏡 <h3>Villas</h3></div>
+        <div class="category">🏠 <h3>Independent Houses</h3></div>
+        <div class="category">🏙️ <h3>Penthouses</h3></div>
+    </div>
+</section>
+
+
+<!-- PROPERTIES -->
+<section class="properties" id="properties">
+
+    <div class="section-heading">
+        <div>
+            <p class="section-tag">HANDPICKED FOR YOU</p>
+            <h2>Featured Properties</h2>
+        </div>
+        <p>Discover homes designed for better living.</p>
+    </div>
+
+    <div class="property-grid" id="propertyGrid">
+
+        <div class="property-card"
+             data-type="Apartment"
+             data-location="Raipur"
+             data-price="4500000">
+
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800" alt="Modern apartment">
+
+            <div class="property-info">
+                <span class="property-label">FEATURED</span>
+                <h3>Luxury Modern Apartment</h3>
+                <p>📍 Raipur, Chhattisgarh</p>
+                <div class="details">🛏 3 Beds &nbsp; 🚿 2 Baths &nbsp; 📐 1450 Sq.ft</div>
+                <div class="property-bottom">
+                    <h3>₹45 Lakh</h3>
+                    <button onclick="bookProperty('Luxury Modern Apartment')">View Details</button>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="property-card"
+             data-type="Villa"
+             data-location="Delhi"
+             data-price="12000000">
+
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800" alt="Luxury villa">
+
+            <div class="property-info">
+                <span class="property-label">POPULAR</span>
+                <h3>Premium Luxury Villa</h3>
+                <p>📍 Delhi, India</p>
+                <div class="details">🛏 4 Beds &nbsp; 🚿 3 Baths &nbsp; 📐 2800 Sq.ft</div>
+                <div class="property-bottom">
+                    <h3>₹1.2 Crore</h3>
+                    <button onclick="bookProperty('Premium Luxury Villa')">View Details</button>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="property-card"
+             data-type="House"
+             data-location="Mumbai"
+             data-price="8500000">
+
+            <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800" alt="Modern house">
+
+            <div class="property-info">
+                <span class="property-label">NEW LISTING</span>
+                <h3>Contemporary Family House</h3>
+                <p>📍 Mumbai, India</p>
+                <div class="details">🛏 3 Beds &nbsp; 🚿 3 Baths &nbsp; 📐 2100 Sq.ft</div>
+                <div class="property-bottom">
+                    <h3>₹85 Lakh</h3>
+                    <button onclick="bookProperty('Contemporary Family House')">View Details</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <p id="noResults" class="no-results" hidden>No matching properties found.</p>
+
+</section>
+
+
+<!-- BUILDER SECTION -->
+<section class="builders" id="builders">
+
+    <p class="section-tag">TRUSTED CONSTRUCTION PARTNERS</p>
+    <h2>Choose Your Builder</h2>
+
+    <p class="builder-description">
+        Find experienced builders and explore their residential projects.
+    </p>
+
+    <div class="builder-grid">
+
+        <div class="builder-card">
+            <div class="builder-icon">🏗️</div>
+            <h3>Prestige Developers</h3>
+            <p>Premium residential projects and modern apartments.</p>
+            <span>⭐ 4.8 Rating</span>
+            <button onclick="selectBuilder('Prestige Developers')">Choose Builder</button>
+        </div>
+
+        <div class="builder-card">
+            <div class="builder-icon">🏢</div>
+            <h3>Urban Nest Builders</h3>
+            <p>Contemporary homes with innovative architecture.</p>
+            <span>⭐ 4.7 Rating</span>
+            <button onclick="selectBuilder('Urban Nest Builders')">Choose Builder</button>
+        </div>
+
+        <div class="builder-card">
+            <div class="builder-icon">🏘️</div>
+            <h3>Royal Habitat</h3>
+            <p>Beautiful homes designed for comfortable living.</p>
+            <span>⭐ 4.9 Rating</span>
+            <button onclick="selectBuilder('Royal Habitat')">Choose Builder</button>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BOOKING SECTION -->
+<section class="booking" id="booking">
+
+    <div class="booking-content">
+        <p class="section-tag">LET'S FIND YOUR DREAM HOME</p>
+        <h2>Book a Property Visit</h2>
+
+        <p>
+            Interested in a property? Schedule a visit with our
+            team and explore your future home.
+        </p>
+    </div>
+
+    <form id="bookingForm">
+
+        <input type="text" id="name" placeholder="Your Full Name" required>
+
+        <input type="email" id="email" placeholder="Your Email Address" required>
+
+        <input type="tel" id="phone" placeholder="Phone Number" required>
+
+        <select id="selectedProperty" required>
+            <option value="">Select Property</option>
+            <option>Luxury Modern Apartment</option>
+            <option>Premium Luxury Villa</option>
+            <option>Contemporary Family House</option>
+        </select>
+
+        <select id="selectedBuilder">
+            <option value="">Choose a Builder (Optional)</option>
+            <option>Prestige Developers</option>
+            <option>Urban Nest Builders</option>
+            <option>Royal Habitat</option>
+        </select>
+
+        <input type="date" id="visitDate" required>
+
+        <textarea placeholder="Additional Message"></textarea>
+
+        <button type="submit" class="submit-btn">Confirm Booking →</button>
+
+    </form>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+    <h2 class="logo">Estate<span>Pro.</span></h2>
+    <p>Making your dream home a reality.</p>
+    <p>© 2026 EstatePro. All Rights Reserved.</p>
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
